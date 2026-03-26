@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Свадебное приглашение</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8f8f8;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 { font-size: 28px; }
+    p { font-size: 16px; }
+    .btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .yes { background: #4CAF50; color: white; }
+    .no { background: #f44336; color: white; }
+    .edit-panel {
+      margin-top: 20px;
+      text-align: left;
+      border-top: 1px solid #ddd;
+      padding-top: 10px;
+    }
+    input, textarea {
+      width: 100%;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 id="names">Алдияр & Сабина</h1>
+  <p id="date">30 августа 2026, 14:00</p>
+  <p id="place">Ресторан Дастархан, Павлодар</p>
+  <p id="text">Приглашаем вас на нашу свадьбу!</p>
+
+  <button class="btn yes" onclick="reply('Приду')">Приду</button>
+  <button class="btn no" onclick="reply('Не смогу')">Не смогу</button>
+
+  <p id="response"></p>
+
+  <div class="edit-panel">
+    <h3>Редактировать</h3>
+    <input id="editNames" placeholder="Имена">
+    <input id="editDate" placeholder="Дата и время">
+    <input id="editPlace" placeholder="Место">
+    <textarea id="editText" placeholder="Текст"></textarea>
+    <button class="btn" onclick="updateContent()">Обновить</button>
+  </div>
+</div>
+
+<script>
+  function reply(answer) {
+    document.getElementById('response').innerText = "Ваш ответ: " + answer;
+  }
+
+  function updateContent() {
+    if(document.getElementById('editNames').value)
+      document.getElementById('names').innerText = document.getElementById('editNames').value;
+
+    if(document.getElementById('editDate').value)
+      document.getElementById('date').innerText = document.getElementById('editDate').value;
+
+    if(document.getElementById('editPlace').value)
+      document.getElementById('place').innerText = document.getElementById('editPlace').value;
+
+    if(document.getElementById('editText').value)
+      document.getElementById('text').innerText = document.getElementById('editText').value;
+  }
+</script>
+
+</body>
+</html>
